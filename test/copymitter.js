@@ -407,7 +407,7 @@ test('copymitter: copy 1 directory: date', async (t) => {
     await mkdir(join(from, 'empty-directory'), {
         recursive: true,
     });
-     
+    
     const name = 'empty-directory';
     const cp = copymitter(from, to, [name]);
     
