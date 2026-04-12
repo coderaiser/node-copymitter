@@ -13,7 +13,6 @@ import {
 } from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {rimraf} from 'rimraf';
-import {mkdirp} from 'mkdirp';
 import {test} from 'supertape';
 import {tryCatch} from 'try-catch';
 import wait from '@iocmd/wait';
@@ -98,7 +97,10 @@ test('copymitter: pause/continue', async (t) => {
     const to = temp();
     const name = 'lib';
     
-    mkdirp.sync(to);
+    await mkdir(to, {
+        recursive: true,
+    });
+    
     const cp = copymitter(from, to, [name]);
     
     const pause = cp.pause.bind(cp);
@@ -232,7 +234,9 @@ test('copy 1 file: to (directory exist, error mkdir)', async (t) => {
         was = true;
     };
     
-    mkdirp.sync(join(to, 'lib', 'copymitter.js'));
+    await mkdir(join(to, 'lib', 'copymitter.js'), {
+        recursive: true,
+    });
     
     const cp = copymitter(from, to, [name], {
         write,
