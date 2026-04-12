@@ -1,9 +1,9 @@
 import {once} from 'node:events';
 import fs from 'node:fs';
 import {
-    mkdir,
     rm,
     copyFile,
+    mkdir,
 } from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {
@@ -403,6 +403,11 @@ test('copy 1 file: date', async (t) => {
 test('copymitter: copy 1 directory: date', async (t) => {
     const from = new URL('fixture', import.meta.url).pathname;
     const to = temp();
+    
+    await mkdir(join(from, 'empty-directory'), {
+        recursive: true,
+    });
+     
     const name = 'empty-directory';
     const cp = copymitter(from, to, [name]);
     
