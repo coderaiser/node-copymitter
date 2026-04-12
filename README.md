@@ -55,10 +55,12 @@ cp.on('pause', () => {
 cp.on('error', (error) => {
     console.error(error.message);
     
-    if (abortOnError)
+    if (abortOnError) {
         cp.abort();
-    else
-        cp.continue();
+        return;
+    }
+    
+    cp.continue();
 });
 
 cp.on('abort', () => {
