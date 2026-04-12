@@ -70,6 +70,7 @@ test('file: error EACESS: abort', async (t) => {
     ]);
     
     const abort = cp.abort.bind(cp);
+    
     await once(cp, 'error');
     
     await Promise.all([
@@ -524,6 +525,7 @@ test('copy directories: emit: dest', async (t) => {
 test('file: error ENOENT', async (t) => {
     const from = '/';
     const to = temp();
+    
     const cp = copymitter(from, to, [
         Math
             .random()
