@@ -22,7 +22,7 @@
     "fullstore": "^4.0.0",
     "redzip": "^4.0.1",
     "squad": "^3.0.0",
-    "through2": "^4.0.2",
+    "through2": "^5.0.13",
     "try-to-catch": "^4.0.5",
     "zames": "^3.0.0"
   },
