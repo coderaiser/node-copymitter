@@ -21,7 +21,7 @@ import {
     readStat,
     remove,
 } from 'redzip';
-import pullout from 'pullout';
+import {pullout} from 'pullout';
 import {copymitter, _nextFile} from '../lib/copymitter.js';
 
 const __filename = fileURLToPath(import.meta.url);
